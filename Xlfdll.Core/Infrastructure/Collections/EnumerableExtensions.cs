@@ -93,5 +93,18 @@ namespace Xlfdll.Collections
         }
 
         #endregion
+
+        #region Dictionary<TKey, TValue>
+
+        public static TValue GetValueOrDefault<TKey, TValue>
+            (this IDictionary<TKey, TValue> dictionary,
+            TKey key, TValue defaultValue = default(TValue))
+        {
+            return dictionary.TryGetValue(key, out TValue value)
+                ? value
+                : defaultValue;
+        }
+
+        #endregion
     }
 }
